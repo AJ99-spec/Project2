@@ -1,0 +1,166 @@
+<html>
+<head>
+<title>BigDecimalServer.java</title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<style type="text/css">
+.s0 { color: #cf8e6d;}
+.s1 { color: #bcbec4;}
+.s2 { color: #bcbec4;}
+.s3 { color: #2aacb8;}
+.s4 { color: #6aab73;}
+</style>
+</head>
+<body bgcolor="#1e1f22">
+<table CELLSPACING=0 CELLPADDING=5 COLS=1 WIDTH="100%" BGCOLOR="#606060" >
+<tr><td><center>
+<font face="Arial, Helvetica" color="#000000">
+BigDecimalServer.java</font>
+</center></td></tr></table>
+<pre><span class="s0">package </span><span class="s1">com</span><span class="s2">.</span><span class="s1">example</span><span class="s2">.</span><span class="s1">project2</span><span class="s2">;</span>
+
+<span class="s0">import </span><span class="s1">java</span><span class="s2">.</span><span class="s1">io</span><span class="s2">.*;</span>
+<span class="s0">import </span><span class="s1">java</span><span class="s2">.</span><span class="s1">net</span><span class="s2">.*;</span>
+<span class="s0">import </span><span class="s1">java</span><span class="s2">.</span><span class="s1">math</span><span class="s2">.*;</span>
+<span class="s0">import </span><span class="s1">java</span><span class="s2">.</span><span class="s1">util</span><span class="s2">.*;</span>
+
+<span class="s0">public class </span><span class="s1">BigDecimalServer </span><span class="s2">{</span>
+    <span class="s0">private static final int </span><span class="s1">SCALE </span><span class="s2">= </span><span class="s3">8</span><span class="s2">;</span>
+
+    <span class="s0">public static void </span><span class="s1">main</span><span class="s2">(</span><span class="s1">String</span><span class="s2">[] </span><span class="s1">args</span><span class="s2">) {</span>
+        <span class="s1">Scanner scanner </span><span class="s2">= </span><span class="s0">new </span><span class="s1">Scanner</span><span class="s2">(</span><span class="s1">System</span><span class="s2">.</span><span class="s1">in</span><span class="s2">);</span>
+        <span class="s1">System</span><span class="s2">.</span><span class="s1">out</span><span class="s2">.</span><span class="s1">print</span><span class="s2">(</span><span class="s4">&quot;Enter port number to listen on: &quot;</span><span class="s2">);</span>
+        <span class="s0">int </span><span class="s1">port</span><span class="s2">;</span>
+        <span class="s0">try </span><span class="s2">{</span>
+            <span class="s1">port </span><span class="s2">= </span><span class="s1">scanner</span><span class="s2">.</span><span class="s1">nextInt</span><span class="s2">();</span>
+        <span class="s2">} </span><span class="s0">catch </span><span class="s2">(</span><span class="s1">Exception e</span><span class="s2">) {</span>
+            <span class="s1">System</span><span class="s2">.</span><span class="s1">err</span><span class="s2">.</span><span class="s1">println</span><span class="s2">(</span><span class="s4">&quot;Invalid port number.&quot;</span><span class="s2">);</span>
+            <span class="s0">return</span><span class="s2">;</span>
+        <span class="s2">}</span>
+
+        <span class="s0">try </span><span class="s2">(</span><span class="s1">ServerSocket serverSocket </span><span class="s2">= </span><span class="s0">new </span><span class="s1">ServerSocket</span><span class="s2">(</span><span class="s1">port</span><span class="s2">)) {</span>
+            <span class="s1">System</span><span class="s2">.</span><span class="s1">out</span><span class="s2">.</span><span class="s1">println</span><span class="s2">(</span><span class="s4">&quot;Server is listening on port &quot; </span><span class="s2">+ </span><span class="s1">port</span><span class="s2">);</span>
+            <span class="s0">while </span><span class="s2">(</span><span class="s0">true</span><span class="s2">) {</span>
+                <span class="s0">try </span><span class="s2">(</span><span class="s1">Socket clientSocket </span><span class="s2">= </span><span class="s1">serverSocket</span><span class="s2">.</span><span class="s1">accept</span><span class="s2">();</span>
+                     <span class="s1">BufferedReader in </span><span class="s2">= </span><span class="s0">new </span><span class="s1">BufferedReader</span><span class="s2">(</span><span class="s0">new </span><span class="s1">InputStreamReader</span><span class="s2">(</span><span class="s1">clientSocket</span><span class="s2">.</span><span class="s1">getInputStream</span><span class="s2">()));</span>
+                     <span class="s1">PrintWriter out </span><span class="s2">= </span><span class="s0">new </span><span class="s1">PrintWriter</span><span class="s2">(</span><span class="s1">clientSocket</span><span class="s2">.</span><span class="s1">getOutputStream</span><span class="s2">(), </span><span class="s0">true</span><span class="s2">)) {</span>
+
+                    <span class="s1">String operation </span><span class="s2">= </span><span class="s1">in</span><span class="s2">.</span><span class="s1">readLine</span><span class="s2">();</span>
+                    <span class="s1">String num1Str </span><span class="s2">= </span><span class="s1">in</span><span class="s2">.</span><span class="s1">readLine</span><span class="s2">();</span>
+                    <span class="s1">String num2Str </span><span class="s2">= </span><span class="s1">in</span><span class="s2">.</span><span class="s1">readLine</span><span class="s2">();</span>
+
+                    <span class="s0">if </span><span class="s2">(</span><span class="s1">operation </span><span class="s2">!= </span><span class="s0">null </span><span class="s2">&amp;&amp; </span><span class="s1">num1Str </span><span class="s2">!= </span><span class="s0">null </span><span class="s2">&amp;&amp; </span><span class="s1">num2Str </span><span class="s2">!= </span><span class="s0">null</span><span class="s2">) {</span>
+                        <span class="s1">String result </span><span class="s2">= </span><span class="s1">processRequest</span><span class="s2">(</span><span class="s1">operation</span><span class="s2">, </span><span class="s1">num1Str</span><span class="s2">, </span><span class="s1">num2Str</span><span class="s2">);</span>
+                        <span class="s1">out</span><span class="s2">.</span><span class="s1">println</span><span class="s2">(</span><span class="s1">result</span><span class="s2">);</span>
+                    <span class="s2">}</span>
+
+                <span class="s2">} </span><span class="s0">catch </span><span class="s2">(</span><span class="s1">IOException e</span><span class="s2">) {</span>
+                    <span class="s1">System</span><span class="s2">.</span><span class="s1">err</span><span class="s2">.</span><span class="s1">println</span><span class="s2">(</span><span class="s4">&quot;Error handling client connection: &quot; </span><span class="s2">+ </span><span class="s1">e</span><span class="s2">.</span><span class="s1">getMessage</span><span class="s2">());</span>
+                <span class="s2">}</span>
+            <span class="s2">}</span>
+        <span class="s2">} </span><span class="s0">catch </span><span class="s2">(</span><span class="s1">IOException e</span><span class="s2">) {</span>
+            <span class="s1">System</span><span class="s2">.</span><span class="s1">err</span><span class="s2">.</span><span class="s1">println</span><span class="s2">(</span><span class="s4">&quot;Could not listen on port &quot; </span><span class="s2">+ </span><span class="s1">port </span><span class="s2">+ </span><span class="s4">&quot;: &quot; </span><span class="s2">+ </span><span class="s1">e</span><span class="s2">.</span><span class="s1">getMessage</span><span class="s2">());</span>
+        <span class="s2">}</span>
+    <span class="s2">}</span>
+
+    <span class="s0">private static </span><span class="s1">String processRequest</span><span class="s2">(</span><span class="s1">String op</span><span class="s2">, </span><span class="s1">String n1</span><span class="s2">, </span><span class="s1">String n2</span><span class="s2">) {</span>
+        <span class="s0">if </span><span class="s2">(!</span><span class="s1">op</span><span class="s2">.</span><span class="s1">equals</span><span class="s2">(</span><span class="s4">&quot;add&quot;</span><span class="s2">) &amp;&amp; !</span><span class="s1">op</span><span class="s2">.</span><span class="s1">equals</span><span class="s2">(</span><span class="s4">&quot;sub&quot;</span><span class="s2">) &amp;&amp; !</span><span class="s1">op</span><span class="s2">.</span><span class="s1">equals</span><span class="s2">(</span><span class="s4">&quot;mult&quot;</span><span class="s2">) &amp;&amp; !</span><span class="s1">op</span><span class="s2">.</span><span class="s1">equals</span><span class="s2">(</span><span class="s4">&quot;shuffle&quot;</span><span class="s2">)) {</span>
+            <span class="s0">return </span><span class="s4">&quot;Unknown operation&quot;</span><span class="s2">;</span>
+        <span class="s2">}</span>
+
+        <span class="s0">boolean </span><span class="s1">v1 </span><span class="s2">= </span><span class="s1">isBigDecimalNumber</span><span class="s2">(</span><span class="s1">n1</span><span class="s2">);</span>
+        <span class="s0">boolean </span><span class="s1">v2 </span><span class="s2">= </span><span class="s1">isBigDecimalNumber</span><span class="s2">(</span><span class="s1">n2</span><span class="s2">);</span>
+
+        <span class="s0">if </span><span class="s2">(!</span><span class="s1">v1 </span><span class="s2">&amp;&amp; !</span><span class="s1">v2</span><span class="s2">) </span><span class="s0">return </span><span class="s4">&quot;Both values: not numbers&quot;</span><span class="s2">;</span>
+        <span class="s0">if </span><span class="s2">(!</span><span class="s1">v1</span><span class="s2">) </span><span class="s0">return </span><span class="s4">&quot;First value: not a number&quot;</span><span class="s2">;</span>
+        <span class="s0">if </span><span class="s2">(!</span><span class="s1">v2</span><span class="s2">) </span><span class="s0">return </span><span class="s4">&quot;Second value: not a number&quot;</span><span class="s2">;</span>
+
+        <span class="s1">BigDecimal b1 </span><span class="s2">= </span><span class="s0">new </span><span class="s1">BigDecimal</span><span class="s2">(</span><span class="s1">n1</span><span class="s2">);</span>
+        <span class="s1">BigDecimal b2 </span><span class="s2">= </span><span class="s0">new </span><span class="s1">BigDecimal</span><span class="s2">(</span><span class="s1">n2</span><span class="s2">);</span>
+
+        <span class="s0">switch </span><span class="s2">(</span><span class="s1">op</span><span class="s2">) {</span>
+            <span class="s0">case </span><span class="s4">&quot;add&quot;</span><span class="s2">:</span>
+                <span class="s0">return </span><span class="s1">b1</span><span class="s2">.</span><span class="s1">add</span><span class="s2">(</span><span class="s1">b2</span><span class="s2">).</span><span class="s1">setScale</span><span class="s2">(</span><span class="s1">SCALE</span><span class="s2">, </span><span class="s1">RoundingMode</span><span class="s2">.</span><span class="s1">HALF_UP</span><span class="s2">).</span><span class="s1">toPlainString</span><span class="s2">();</span>
+            <span class="s0">case </span><span class="s4">&quot;sub&quot;</span><span class="s2">:</span>
+                <span class="s0">return </span><span class="s1">b1</span><span class="s2">.</span><span class="s1">subtract</span><span class="s2">(</span><span class="s1">b2</span><span class="s2">).</span><span class="s1">setScale</span><span class="s2">(</span><span class="s1">SCALE</span><span class="s2">, </span><span class="s1">RoundingMode</span><span class="s2">.</span><span class="s1">HALF_UP</span><span class="s2">).</span><span class="s1">toPlainString</span><span class="s2">();</span>
+            <span class="s0">case </span><span class="s4">&quot;mult&quot;</span><span class="s2">:</span>
+                <span class="s0">return </span><span class="s1">b1</span><span class="s2">.</span><span class="s1">multiply</span><span class="s2">(</span><span class="s1">b2</span><span class="s2">).</span><span class="s1">setScale</span><span class="s2">(</span><span class="s1">SCALE</span><span class="s2">, </span><span class="s1">RoundingMode</span><span class="s2">.</span><span class="s1">HALF_UP</span><span class="s2">).</span><span class="s1">toPlainString</span><span class="s2">();</span>
+            <span class="s0">case </span><span class="s4">&quot;shuffle&quot;</span><span class="s2">:</span>
+                <span class="s0">return </span><span class="s1">shuffle</span><span class="s2">(</span><span class="s1">n1</span><span class="s2">, </span><span class="s1">n2</span><span class="s2">);</span>
+            <span class="s0">default</span><span class="s2">:</span>
+                <span class="s0">return </span><span class="s4">&quot;Unknown operation&quot;</span><span class="s2">;</span>
+        <span class="s2">}</span>
+    <span class="s2">}</span>
+
+    <span class="s0">public static boolean </span><span class="s1">isBigDecimalNumber</span><span class="s2">(</span><span class="s1">String num</span><span class="s2">) {</span>
+        <span class="s0">if </span><span class="s2">(</span><span class="s1">num </span><span class="s2">== </span><span class="s0">null </span><span class="s2">|| </span><span class="s1">num</span><span class="s2">.</span><span class="s1">isEmpty</span><span class="s2">() || </span><span class="s1">num</span><span class="s2">.</span><span class="s1">contains</span><span class="s2">(</span><span class="s4">&quot;,&quot;</span><span class="s2">)) </span><span class="s0">return false</span><span class="s2">;</span>
+        <span class="s0">try </span><span class="s2">{</span>
+            <span class="s0">new </span><span class="s1">BigDecimal</span><span class="s2">(</span><span class="s1">num</span><span class="s2">);</span>
+            <span class="s0">return true</span><span class="s2">;</span>
+        <span class="s2">} </span><span class="s0">catch </span><span class="s2">(</span><span class="s1">NumberFormatException e</span><span class="s2">) {</span>
+            <span class="s0">return false</span><span class="s2">;</span>
+        <span class="s2">}</span>
+    <span class="s2">}</span>
+
+    <span class="s0">private static </span><span class="s1">String shuffle</span><span class="s2">(</span><span class="s1">String n1</span><span class="s2">, </span><span class="s1">String n2</span><span class="s2">) {</span>
+        <span class="s1">String</span><span class="s2">[] </span><span class="s1">parts1 </span><span class="s2">= </span><span class="s1">split</span><span class="s2">(</span><span class="s1">n1</span><span class="s2">);</span>
+        <span class="s1">String</span><span class="s2">[] </span><span class="s1">parts2 </span><span class="s2">= </span><span class="s1">split</span><span class="s2">(</span><span class="s1">n2</span><span class="s2">);</span>
+
+        <span class="s1">String int1 </span><span class="s2">= </span><span class="s1">parts1</span><span class="s2">[</span><span class="s3">0</span><span class="s2">];</span>
+        <span class="s1">String dec1 </span><span class="s2">= </span><span class="s1">parts1</span><span class="s2">[</span><span class="s3">1</span><span class="s2">];</span>
+        <span class="s1">String int2 </span><span class="s2">= </span><span class="s1">parts2</span><span class="s2">[</span><span class="s3">0</span><span class="s2">];</span>
+        <span class="s1">String dec2 </span><span class="s2">= </span><span class="s1">parts2</span><span class="s2">[</span><span class="s3">1</span><span class="s2">];</span>
+
+        <span class="s0">int </span><span class="s1">maxIntLen </span><span class="s2">= </span><span class="s1">Math</span><span class="s2">.</span><span class="s1">max</span><span class="s2">(</span><span class="s1">int1</span><span class="s2">.</span><span class="s1">length</span><span class="s2">(), </span><span class="s1">int2</span><span class="s2">.</span><span class="s1">length</span><span class="s2">());</span>
+        <span class="s1">int1 </span><span class="s2">= </span><span class="s1">padLeading</span><span class="s2">(</span><span class="s1">int1</span><span class="s2">, </span><span class="s1">maxIntLen</span><span class="s2">);</span>
+        <span class="s1">int2 </span><span class="s2">= </span><span class="s1">padLeading</span><span class="s2">(</span><span class="s1">int2</span><span class="s2">, </span><span class="s1">maxIntLen</span><span class="s2">);</span>
+
+        <span class="s0">int </span><span class="s1">maxDecLen </span><span class="s2">= </span><span class="s1">Math</span><span class="s2">.</span><span class="s1">max</span><span class="s2">(</span><span class="s1">dec1</span><span class="s2">.</span><span class="s1">length</span><span class="s2">(), </span><span class="s1">dec2</span><span class="s2">.</span><span class="s1">length</span><span class="s2">());</span>
+        <span class="s1">dec1 </span><span class="s2">= </span><span class="s1">padTrailing</span><span class="s2">(</span><span class="s1">dec1</span><span class="s2">, </span><span class="s1">maxDecLen</span><span class="s2">);</span>
+        <span class="s1">dec2 </span><span class="s2">= </span><span class="s1">padTrailing</span><span class="s2">(</span><span class="s1">dec2</span><span class="s2">, </span><span class="s1">maxDecLen</span><span class="s2">);</span>
+
+        <span class="s1">StringBuilder shuffledInt </span><span class="s2">= </span><span class="s0">new </span><span class="s1">StringBuilder</span><span class="s2">();</span>
+        <span class="s0">for </span><span class="s2">(</span><span class="s0">int </span><span class="s1">i </span><span class="s2">= </span><span class="s3">0</span><span class="s2">; </span><span class="s1">i </span><span class="s2">&lt; </span><span class="s1">maxIntLen</span><span class="s2">; </span><span class="s1">i</span><span class="s2">++) {</span>
+            <span class="s1">shuffledInt</span><span class="s2">.</span><span class="s1">append</span><span class="s2">(</span><span class="s1">int1</span><span class="s2">.</span><span class="s1">charAt</span><span class="s2">(</span><span class="s1">i</span><span class="s2">)).</span><span class="s1">append</span><span class="s2">(</span><span class="s1">int2</span><span class="s2">.</span><span class="s1">charAt</span><span class="s2">(</span><span class="s1">i</span><span class="s2">));</span>
+        <span class="s2">}</span>
+
+        <span class="s1">StringBuilder shuffledDec </span><span class="s2">= </span><span class="s0">new </span><span class="s1">StringBuilder</span><span class="s2">();</span>
+        <span class="s0">for </span><span class="s2">(</span><span class="s0">int </span><span class="s1">i </span><span class="s2">= </span><span class="s3">0</span><span class="s2">; </span><span class="s1">i </span><span class="s2">&lt; </span><span class="s1">maxDecLen</span><span class="s2">; </span><span class="s1">i</span><span class="s2">++) {</span>
+            <span class="s1">shuffledDec</span><span class="s2">.</span><span class="s1">append</span><span class="s2">(</span><span class="s1">dec1</span><span class="s2">.</span><span class="s1">charAt</span><span class="s2">(</span><span class="s1">i</span><span class="s2">)).</span><span class="s1">append</span><span class="s2">(</span><span class="s1">dec2</span><span class="s2">.</span><span class="s1">charAt</span><span class="s2">(</span><span class="s1">i</span><span class="s2">));</span>
+        <span class="s2">}</span>
+
+        <span class="s1">String result </span><span class="s2">= </span><span class="s1">shuffledInt</span><span class="s2">.</span><span class="s1">toString</span><span class="s2">();</span>
+        <span class="s0">if </span><span class="s2">(</span><span class="s1">maxDecLen </span><span class="s2">&gt; </span><span class="s3">0</span><span class="s2">) {</span>
+            <span class="s1">result </span><span class="s2">+= </span><span class="s4">&quot;.&quot; </span><span class="s2">+ </span><span class="s1">shuffledDec</span><span class="s2">.</span><span class="s1">toString</span><span class="s2">();</span>
+        <span class="s2">}</span>
+        
+        <span class="s0">return </span><span class="s1">result</span><span class="s2">;</span>
+    <span class="s2">}</span>
+
+    <span class="s0">private static </span><span class="s1">String</span><span class="s2">[] </span><span class="s1">split</span><span class="s2">(</span><span class="s1">String n</span><span class="s2">) {</span>
+        <span class="s0">int </span><span class="s1">dotIndex </span><span class="s2">= </span><span class="s1">n</span><span class="s2">.</span><span class="s1">indexOf</span><span class="s2">(</span><span class="s4">'.'</span><span class="s2">);</span>
+        <span class="s0">if </span><span class="s2">(</span><span class="s1">dotIndex </span><span class="s2">== -</span><span class="s3">1</span><span class="s2">) {</span>
+            <span class="s0">return new </span><span class="s1">String</span><span class="s2">[]{</span><span class="s1">n</span><span class="s2">, </span><span class="s4">&quot;&quot;</span><span class="s2">};</span>
+        <span class="s2">} </span><span class="s0">else </span><span class="s2">{</span>
+            <span class="s0">return new </span><span class="s1">String</span><span class="s2">[]{</span><span class="s1">n</span><span class="s2">.</span><span class="s1">substring</span><span class="s2">(</span><span class="s3">0</span><span class="s2">, </span><span class="s1">dotIndex</span><span class="s2">), </span><span class="s1">n</span><span class="s2">.</span><span class="s1">substring</span><span class="s2">(</span><span class="s1">dotIndex </span><span class="s2">+ </span><span class="s3">1</span><span class="s2">)};</span>
+        <span class="s2">}</span>
+    <span class="s2">}</span>
+
+    <span class="s0">private static </span><span class="s1">String padLeading</span><span class="s2">(</span><span class="s1">String s</span><span class="s2">, </span><span class="s0">int </span><span class="s1">len</span><span class="s2">) {</span>
+        <span class="s1">StringBuilder sb </span><span class="s2">= </span><span class="s0">new </span><span class="s1">StringBuilder</span><span class="s2">(</span><span class="s1">s</span><span class="s2">);</span>
+        <span class="s0">while </span><span class="s2">(</span><span class="s1">sb</span><span class="s2">.</span><span class="s1">length</span><span class="s2">() &lt; </span><span class="s1">len</span><span class="s2">) {</span>
+            <span class="s1">sb</span><span class="s2">.</span><span class="s1">insert</span><span class="s2">(</span><span class="s3">0</span><span class="s2">, </span><span class="s4">'0'</span><span class="s2">);</span>
+        <span class="s2">}</span>
+        <span class="s0">return </span><span class="s1">sb</span><span class="s2">.</span><span class="s1">toString</span><span class="s2">();</span>
+    <span class="s2">}</span>
+
+    <span class="s0">private static </span><span class="s1">String padTrailing</span><span class="s2">(</span><span class="s1">String s</span><span class="s2">, </span><span class="s0">int </span><span class="s1">len</span><span class="s2">) {</span>
+        <span class="s1">StringBuilder sb </span><span class="s2">= </span><span class="s0">new </span><span class="s1">StringBuilder</span><span class="s2">(</span><span class="s1">s</span><span class="s2">);</span>
+        <span class="s0">while </span><span class="s2">(</span><span class="s1">sb</span><span class="s2">.</span><span class="s1">length</span><span class="s2">() &lt; </span><span class="s1">len</span><span class="s2">) {</span>
+            <span class="s1">sb</span><span class="s2">.</span><span class="s1">append</span><span class="s2">(</span><span class="s4">'0'</span><span class="s2">);</span>
+        <span class="s2">}</span>
+        <span class="s0">return </span><span class="s1">sb</span><span class="s2">.</span><span class="s1">toString</span><span class="s2">();</span>
+    <span class="s2">}</span>
+<span class="s2">}</span>
+</pre>
+</body>
+</html>

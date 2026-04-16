@@ -1,0 +1,9 @@
+<resources>
+    <string name="app_name">Project2</string>
+    <string-array name="operations">
+        <item>add</item>
+        <item>sub</item>
+        <item>mult</item>
+        <item>shuffle</item>
+    </string-array>
+</resources>
